@@ -1,6 +1,6 @@
 # PaymentEngine Library (`ttpryg/payment-engine`)
 
-`ttpryg/payment-engine` is a production-ready, framework-agnostic standalone PHP 8.1+ Payment Engine designed to manage payment lifecycles, polymorphic payable/payer references, gateway abstraction, idempotent webhook processing, partial/full refunds, and append-only audit histories without coupling to any specific framework or external domain.
+`ttpryg/payment-engine` is a production-ready, framework-agnostic standalone PHP 8.2+ Payment Engine designed to manage payment lifecycles, polymorphic payable/payer references, gateway abstraction, idempotent webhook processing, partial/full refunds, and append-only audit histories without coupling to any specific framework or external domain.
 
 ---
 
@@ -14,7 +14,7 @@ In modern microservices and modular monolithic architectures, handling payments 
 
 ## 🚀 2. Features
 
-- **Framework Agnostic**: Pure PHP 8.1+ with zero framework dependencies (works on Vanilla PHP, Slim, Laravel, Symfony, CodeIgniter).
+- **Framework Agnostic**: Pure PHP 8.2+ with zero framework dependencies (works on Vanilla PHP, Slim, Laravel, Symfony, CodeIgniter).
 - **Polymorphic / Generic References**: Decoupled from orders and users via `PayableReference` (`payable_type`, `payable_id`) and `PayerReference` (`payer_type`, `payer_id`).
 - **Strict Money Representation**: Uses immutable `Money` Value Object with **integer** values (representing lowest denomination/cents or integer units for IDR), eliminating floating-point rounding errors.
 - **Provider-Agnostic Gateway Abstraction**: Decouples payment gateway integration using `PaymentGatewayInterface` and `GatewayManager`.
