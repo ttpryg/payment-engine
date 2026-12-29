@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: .docker/php/Dockerfile
-    image: payment-engine-php:8.1
+    image: payment-engine-php:8.2
     restart: unless-stopped
     environment:
       - APP_ENV=development

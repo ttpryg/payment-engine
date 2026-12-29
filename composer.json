@@ -1,6 +1,6 @@
 {
     "name": "ttpryg/payment-engine",
-    "description": "Production-ready, framework-agnostic PHP 8.1+ Payment Engine with generic payable/payer references, gateway abstraction, idempotent webhook processing, and append-only audit trail.",
+    "description": "Production-ready, framework-agnostic PHP 8.2+ Payment Engine with generic payable/payer references, gateway abstraction, idempotent webhook processing, and append-only audit trail.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "psr/event-dispatcher": "^1.0",
         "ttpryg/database-migrator": "^1.0"
     },
