@@ -17,7 +17,7 @@ final class PayableReference
         }
     }
 
-    public function equals(PayableReference $payableReference): bool
+    public function equals(self $payableReference): bool
     {
         return $this->type === $payableReference->type && $this->id === $payableReference->id;
     }

@@ -22,6 +22,7 @@ use Ttpryg\PaymentEngine\Domain\Repository\PaymentHistoryRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentRefundRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\ValueObject\Money;
+use Ttpryg\PaymentEngine\Domain\ValueObject\Ulid;
 use Ttpryg\PaymentEngine\Infrastructure\Gateway\GatewayManager;
 
 class PaymentRefundService
@@ -68,7 +69,7 @@ class PaymentRefundService
                     $gatewayRefundId = $gatewayResponse->gatewayRefundId;
                 }
 
-                $refundId = 'ref-'.bin2hex(random_bytes(8));
+                $refundId = Ulid::generate(PaymentRefund::DEFAULT_ID_PREFIX);
                 $refundNumber = 'RFD-'.date('Ymd').'-'.strtoupper(substr(bin2hex(random_bytes(4)), 0, 6));
 
                 $paymentRefund = new PaymentRefund(
@@ -93,7 +94,7 @@ class PaymentRefundService
                 $payment->updatedAt = new DateTimeImmutable;
 
                 $paymentHistory = new PaymentHistory(
-                    id: 'pay-hist-'.bin2hex(random_bytes(8)),
+                    id: Ulid::generate(PaymentHistory::DEFAULT_ID_PREFIX),
                     paymentId: $payment->id,
                     action: PaymentHistoryAction::REFUND_ISSUED,
                     fromStatus: $fromStatus,

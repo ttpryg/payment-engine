@@ -21,6 +21,7 @@ use Ttpryg\PaymentEngine\Domain\Repository\PaymentAttemptRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentHistoryRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\WebhookEventRepositoryInterface;
+use Ttpryg\PaymentEngine\Domain\ValueObject\Ulid;
 use Ttpryg\PaymentEngine\Infrastructure\Gateway\GatewayManager;
 
 class WebhookProcessorService
@@ -90,7 +91,7 @@ class WebhookProcessorService
     ): WebhookVerificationResult {
         // 3. Record WebhookEvent audit record
         $webhookEvent = new WebhookEvent(
-            id: 'wh-'.bin2hex(random_bytes(8)),
+            id: Ulid::generate(WebhookEvent::DEFAULT_ID_PREFIX),
             gatewayProvider: $gatewayProvider,
             eventId: $webhookVerificationResult->eventId,
             payloadFingerprint: $fingerprint,
@@ -140,7 +141,7 @@ class WebhookProcessorService
         }
 
         $paymentHistory = new PaymentHistory(
-            id: 'pay-hist-'.bin2hex(random_bytes(8)),
+            id: Ulid::generate(PaymentHistory::DEFAULT_ID_PREFIX),
             paymentId: $payment->id,
             action: PaymentHistoryAction::WEBHOOK_RECEIVED,
             toStatus: $payment->status,

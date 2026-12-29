@@ -21,6 +21,7 @@ use Ttpryg\PaymentEngine\Domain\Repository\PaymentAttemptRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentHistoryRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\ValueObject\PaymentNumber;
+use Ttpryg\PaymentEngine\Domain\ValueObject\Ulid;
 use Ttpryg\PaymentEngine\Infrastructure\Gateway\GatewayManager;
 
 class PaymentService
@@ -40,9 +41,10 @@ class PaymentService
     public function createPayment(CreatePaymentRequest $request): Payment
     {
         $resolvedNumber = $request->paymentNumber ?? (string) PaymentNumber::generate();
+        $resolvedId = $request->id ?? Ulid::generate(Payment::DEFAULT_ID_PREFIX);
 
         $payment = new Payment(
-            id: $request->id,
+            id: $resolvedId,
             paymentNumber: $resolvedNumber,
             payable: $request->payable,
             payer: $request->payer,
@@ -61,7 +63,7 @@ class PaymentService
             $response = $gateway->createTransaction($payment);
 
             $attempt = new PaymentAttempt(
-                id: 'att-'.bin2hex(random_bytes(8)),
+                id: Ulid::generate(PaymentAttempt::DEFAULT_ID_PREFIX),
                 paymentId: $payment->id,
                 gatewayProvider: $request->gatewayProvider,
                 transactionReference: $response->transactionReference,
@@ -83,7 +85,7 @@ class PaymentService
         }
 
         $paymentHistory = new PaymentHistory(
-            id: 'pay-hist-'.bin2hex(random_bytes(8)),
+            id: Ulid::generate(PaymentHistory::DEFAULT_ID_PREFIX),
             paymentId: $payment->id,
             action: PaymentHistoryAction::PAYMENT_CREATED,
             toStatus: PaymentStatus::PENDING,
@@ -151,7 +153,7 @@ class PaymentService
         $this->paymentRepository->save($payment);
 
         $paymentHistory = new PaymentHistory(
-            id: 'pay-hist-'.bin2hex(random_bytes(8)),
+            id: Ulid::generate(PaymentHistory::DEFAULT_ID_PREFIX),
             paymentId: $payment->id,
             action: PaymentHistoryAction::STATUS_CHANGED,
             fromStatus: $fromStatus,

@@ -10,6 +10,8 @@ use Ttpryg\PaymentEngine\Domain\Enum\PaymentStatus;
 
 class PaymentHistory
 {
+    public const DEFAULT_ID_PREFIX = 'his_';
+
     public readonly PaymentHistoryAction $action;
 
     public readonly ?PaymentStatus $fromStatus;

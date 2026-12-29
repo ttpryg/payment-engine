@@ -84,6 +84,26 @@ class PaymentServiceTest extends TestCase
         $this->assertCount(1, $histories);
     }
 
+    public function test_create_payment_generates_prefixed_ulid_ids(): void
+    {
+        $payment = $this->paymentService->createPayment(new CreatePaymentRequest(
+            id: null,
+            payable: new PayableReference('order', 'ord-ulid'),
+            amount: 10000,
+            gatewayProvider: 'mock'
+        ));
+
+        $this->assertMatchesRegularExpression('/^pay_[0-9A-HJKMNP-TV-Z]{26}$/', $payment->id);
+
+        $attempts = $this->memoryPaymentAttemptRepository->findByPaymentId($payment->id);
+        $this->assertCount(1, $attempts);
+        $this->assertMatchesRegularExpression('/^att_[0-9A-HJKMNP-TV-Z]{26}$/', $attempts[0]->id);
+
+        $histories = $this->memoryPaymentHistoryRepository->findByPaymentId($payment->id);
+        $this->assertCount(1, $histories);
+        $this->assertMatchesRegularExpression('/^his_[0-9A-HJKMNP-TV-Z]{26}$/', $histories[0]->id);
+    }
+
     public function test_get_payments_by_payable_and_payer(): void
     {
         $this->paymentService->createPayment(new CreatePaymentRequest(

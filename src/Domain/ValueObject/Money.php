@@ -17,14 +17,14 @@ final class Money
         }
     }
 
-    public function add(Money $money): self
+    public function add(self $money): self
     {
         $this->ensureSameCurrency($money);
 
         return new self($this->amount + $money->amount, $this->currency);
     }
 
-    public function subtract(Money $money): self
+    public function subtract(self $money): self
     {
         $this->ensureSameCurrency($money);
         $result = $this->amount - $money->amount;
@@ -44,33 +44,33 @@ final class Money
         return new self((int) round($this->amount * $multiplier), $this->currency);
     }
 
-    public function equals(Money $money): bool
+    public function equals(self $money): bool
     {
         return $this->amount === $money->amount && $this->currency === $money->currency;
     }
 
-    public function isGreaterThan(Money $money): bool
+    public function isGreaterThan(self $money): bool
     {
         $this->ensureSameCurrency($money);
 
         return $this->amount > $money->amount;
     }
 
-    public function isGreaterThanOrEqual(Money $money): bool
+    public function isGreaterThanOrEqual(self $money): bool
     {
         $this->ensureSameCurrency($money);
 
         return $this->amount >= $money->amount;
     }
 
-    public function isLessThan(Money $money): bool
+    public function isLessThan(self $money): bool
     {
         $this->ensureSameCurrency($money);
 
         return $this->amount < $money->amount;
     }
 
-    public function isLessThanOrEqual(Money $money): bool
+    public function isLessThanOrEqual(self $money): bool
     {
         $this->ensureSameCurrency($money);
 
@@ -87,7 +87,7 @@ final class Money
         return new self(0, $currency);
     }
 
-    private function ensureSameCurrency(Money $money): void
+    private function ensureSameCurrency(self $money): void
     {
         if ($this->currency !== $money->currency) {
             throw new InvalidPaymentArgumentException("Cannot operate on different currencies: {$this->currency} and {$money->currency}");

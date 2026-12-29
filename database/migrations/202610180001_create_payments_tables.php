@@ -10,7 +10,7 @@ return new class extends Migration
     {
         $pdo->exec(
             'CREATE TABLE IF NOT EXISTS payments (
-                id VARCHAR(36) PRIMARY KEY,
+                id VARCHAR(30) PRIMARY KEY,
                 payment_number VARCHAR(50) NOT NULL UNIQUE,
                 payable_type VARCHAR(50) NOT NULL,
                 payable_id VARCHAR(100) NOT NULL,
@@ -35,8 +35,8 @@ return new class extends Migration
 
         $pdo->exec(
             'CREATE TABLE IF NOT EXISTS payment_attempts (
-                id VARCHAR(36) PRIMARY KEY,
-                payment_id VARCHAR(36) NOT NULL,
+                id VARCHAR(30) PRIMARY KEY,
+                payment_id VARCHAR(30) NOT NULL,
                 gateway_provider VARCHAR(50) NOT NULL,
                 transaction_reference VARCHAR(150) NULL,
                 status VARCHAR(30) NOT NULL,
@@ -51,8 +51,8 @@ return new class extends Migration
 
         $pdo->exec(
             'CREATE TABLE IF NOT EXISTS payment_refunds (
-                id VARCHAR(36) PRIMARY KEY,
-                payment_id VARCHAR(36) NOT NULL,
+                id VARCHAR(30) PRIMARY KEY,
+                payment_id VARCHAR(30) NOT NULL,
                 refund_number VARCHAR(50) NOT NULL UNIQUE,
                 amount BIGINT NOT NULL,
                 currency VARCHAR(3) NOT NULL DEFAULT \'IDR\',
@@ -68,8 +68,8 @@ return new class extends Migration
 
         $pdo->exec(
             'CREATE TABLE IF NOT EXISTS payment_histories (
-                id VARCHAR(36) PRIMARY KEY,
-                payment_id VARCHAR(36) NOT NULL,
+                id VARCHAR(30) PRIMARY KEY,
+                payment_id VARCHAR(30) NOT NULL,
                 action VARCHAR(50) NOT NULL,
                 from_status VARCHAR(30) NULL,
                 to_status VARCHAR(30) NULL,
@@ -84,7 +84,7 @@ return new class extends Migration
 
         $pdo->exec(
             'CREATE TABLE IF NOT EXISTS webhook_events (
-                id VARCHAR(36) PRIMARY KEY,
+                id VARCHAR(30) PRIMARY KEY,
                 gateway_provider VARCHAR(50) NOT NULL,
                 event_id VARCHAR(150) NULL,
                 payload_fingerprint VARCHAR(64) NOT NULL,

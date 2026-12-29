@@ -78,6 +78,7 @@ class PaymentRefundServiceTest extends TestCase
 
         // 1. Partial refund of 40,000
         $paymentRefund = $this->paymentRefundService->issueRefund('pay-refund-1', new Money(40000, 'IDR'), reason: 'Damaged item');
+        $this->assertMatchesRegularExpression('/^ref_[0-9A-HJKMNP-TV-Z]{26}$/', $paymentRefund->id);
         $this->assertEquals(40000, $paymentRefund->amount->amount);
         $this->assertEquals(PaymentStatus::PARTIALLY_REFUNDED, $payment->status);
         $this->assertEquals(40000, $payment->refundedAmount->amount);

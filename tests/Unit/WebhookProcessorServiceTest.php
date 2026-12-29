@@ -104,6 +104,9 @@ class WebhookProcessorServiceTest extends TestCase
         $histories = $this->memoryPaymentHistoryRepository->findByPaymentId('pay-wh-1');
         $initialHistoryCount = count($histories);
         $this->assertGreaterThan(0, $initialHistoryCount);
+        foreach ($histories as $history) {
+            $this->assertMatchesRegularExpression('/^his_[0-9A-HJKMNP-TV-Z]{26}$/', $history->id);
+        }
 
         // 3. Second Webhook Ingestion (Duplicate delivery from gateway)
         $res2 = $this->webhookProcessorService->process('mock', $payload);
