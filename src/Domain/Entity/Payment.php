@@ -14,6 +14,8 @@ use Ttpryg\PaymentEngine\Domain\ValueObject\PaymentNumber;
 
 class Payment
 {
+    public const DEFAULT_ID_PREFIX = 'pay_';
+
     public PaymentNumber $paymentNumber;
 
     public PaymentMethod $method;

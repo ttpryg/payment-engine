@@ -10,6 +10,8 @@ use Ttpryg\PaymentEngine\Domain\ValueObject\Money;
 
 class PaymentAttempt
 {
+    public const DEFAULT_ID_PREFIX = 'att_';
+
     public AttemptStatus $status;
 
     public DateTimeImmutable $createdAt;

@@ -8,6 +8,8 @@ use DateTimeImmutable;
 
 class WebhookEvent
 {
+    public const DEFAULT_ID_PREFIX = 'wh_';
+
     public DateTimeImmutable $createdAt;
 
     /**

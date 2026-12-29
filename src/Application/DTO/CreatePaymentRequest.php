@@ -16,7 +16,7 @@ final class CreatePaymentRequest
      * @param  array<string, mixed>|null  $metadata
      */
     public function __construct(
-        public readonly string $id,
+        public readonly ?string $id,
         public readonly PayableReference $payable,
         public readonly Money|int $amount,
         public readonly PaymentMethod|string $method = PaymentMethod::BANK_TRANSFER,

@@ -22,6 +22,7 @@ use Ttpryg\PaymentEngine\Domain\Exception\PaymentNotFoundException;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentHistoryRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\Repository\PaymentRepositoryInterface;
 use Ttpryg\PaymentEngine\Domain\ValueObject\Money;
+use Ttpryg\PaymentEngine\Domain\ValueObject\Ulid;
 
 class PaymentStatusService
 {
@@ -77,7 +78,7 @@ class PaymentStatusService
                 }
 
                 $paymentHistory = new PaymentHistory(
-                    id: 'pay-hist-'.bin2hex(random_bytes(8)),
+                    id: Ulid::generate(PaymentHistory::DEFAULT_ID_PREFIX),
                     paymentId: $lockedPayment->id,
                     action: PaymentHistoryAction::STATUS_CHANGED,
                     fromStatus: $fromStatus,

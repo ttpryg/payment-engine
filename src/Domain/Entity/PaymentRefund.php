@@ -10,6 +10,8 @@ use Ttpryg\PaymentEngine\Domain\ValueObject\Money;
 
 class PaymentRefund
 {
+    public const DEFAULT_ID_PREFIX = 'ref_';
+
     public RefundStatus $status;
 
     public DateTimeImmutable $createdAt;
